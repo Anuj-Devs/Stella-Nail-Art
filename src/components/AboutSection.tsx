@@ -82,8 +82,8 @@ const AboutSection = () => {
             transition={{ duration: enableMotion ? 0.7 : 0, delay: enableMotion ? 0.2 : 0 }}
             className="relative"
           >
-            <div className="rounded-2xl overflow-hidden shadow-2xl">
-              <img src={galleryBridal} alt="Bridal nail art by Stella Nail Studio" className="w-full h-[500px] object-cover hover:scale-110 duration-300" />
+            <div className="about-image-frame">
+              <img src={galleryBridal} alt="Bridal nail art by Stella Nail Studio" className="w-full h-[500px] object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-6 bg-card p-4 rounded-xl shadow-lg border border-border ml-2 md:ml-0">
               <p className="text-sm font-body font-semibold text-foreground">Women-Owned Business</p>

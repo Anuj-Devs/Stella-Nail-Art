@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { MapPin, Phone, Clock, Navigation } from "lucide-react";
+import { MapPin, Phone, Clock, Navigation, Instagram } from "lucide-react";
 
 const ContactSection = () => {
   const ref = useRef(null);
@@ -58,6 +58,29 @@ const ContactSection = () => {
                 <a href="tel:08849151381" className="text-sm font-body text-gold hover:underline">+91 88491 51381</a>
               </div>
               {/*  */}
+            </div>
+
+            <div className="flex items-start gap-4 p-5 bg-card rounded-xl border border-border">
+              <a
+                href="https://www.instagram.com/stella_nail.studio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Stella Nail Studio on Instagram"
+                className="w-12 h-12 rounded-full bg-blush-light flex items-center justify-center flex-shrink-0 hover:bg-blush transition-colors"
+              >
+                <Instagram className="w-6 h-6 text-primary" />
+              </a>
+              <div>
+                <h3 className="font-display font-bold text-foreground mb-1">Instagram</h3>
+                <a
+                  href="https://www.instagram.com/stella_nail.studio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-body text-gold hover:underline"
+                >
+                  @stella_nail.studio
+                </a>
+              </div>
             </div>
 
             <div className="flex items-start gap-4 p-5 bg-card rounded-xl border border-border">

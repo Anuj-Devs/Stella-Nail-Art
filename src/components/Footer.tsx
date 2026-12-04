@@ -91,6 +91,17 @@ const Footer = () => {
                 <Phone className="w-4 h-4 text-gold flex-shrink-0" />
                 <a href="tel:08849151381" className="text-sm font-body text-gold hover:underline">+91 88491 51381</a>
               </div>
+              <div className="flex items-center gap-3">
+                <Instagram className="w-4 h-4 text-gold flex-shrink-0" />
+                <a
+                  href="https://www.instagram.com/stella_nail.studio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-body text-gold hover:underline"
+                >
+                  @stella_nail.studio
+                </a>
+              </div>
               {/* <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-gold flex-shrink-0" />
                 <a href={`mailto:${DEVELOPER_EMAIL}`} className="text-sm font-body text-gold hover:underline break-all">

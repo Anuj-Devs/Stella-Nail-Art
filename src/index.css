@@ -120,3 +120,81 @@
 html {
   scroll-behavior: smooth;
 }
+
+.world-record-section {
+  background:
+    radial-gradient(ellipse at 50% 50%, hsl(var(--gold) / .04), transparent 58%),
+    linear-gradient(115deg, hsl(var(--nude)) 0%, hsl(var(--card)) 50%, hsl(var(--nude)) 100%);
+}
+
+.nail-marquee {
+  overflow: hidden;
+  padding: .8rem 0;
+  border-top: 1px solid hsl(var(--gold) / .2);
+  border-bottom: 1px solid hsl(var(--gold) / .2);
+  background: hsl(var(--card));
+  color: hsl(var(--gold));
+}
+
+.nail-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+.nail-marquee span {
+  padding: 0 1.25rem;
+  font-family: "Playfair Display", serif;
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: .03em;
+}
+
+.nail-marquee span::after {
+  margin-left: 2.5rem;
+  color: hsl(var(--gold-light));
+  content: "✳";
+}
+
+.about-image-frame {
+  position: relative;
+  isolation: isolate;
+  transform: perspective(1000px) rotateY(-4deg);
+}
+
+.about-image-frame img {
+  display: block;
+  border-radius: 1rem;
+  box-shadow: 16px 18px 0 hsl(var(--gold) / .14), 0 28px 55px hsl(0 0% 0% / .35);
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.about-image-frame:hover img {
+  transform: scale(1.04);
+}
+
+.about-image-frame::after {
+  position: absolute;
+  inset: 10px -12px -12px 10px;
+  z-index: -1;
+  border: 1px solid hsl(var(--gold) / .35);
+  border-radius: 1rem;
+  content: "";
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 680px) {
+  .about-image-frame {
+    margin: 0 .75rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nail-marquee-track {
+    animation: none;
+    animation-iteration-count: 1;
+  }
+}

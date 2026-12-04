@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
-import { Star, Phone, ArrowDown } from "lucide-react";
+import { Star, Phone } from "lucide-react";
 import heroImage from "@/assets/hero-nails.jpg";
 
-const HeroSection = () => {
-  return (
+const SHOW_NAIL_MARQUEE = true;
+
+const HeroSection = () => (
+  <>
     <section id="home" className="relative min-h-screen flex items-center overflow-hidden pt-16 md:pt-20">
       {/* Background image with overlay */}
       <div className="absolute inset-0">
@@ -64,18 +66,20 @@ const HeroSection = () => {
             >
               <Phone className="w-4 h-4" /> Call Now
             </a>
-            {/* <a
-              href="#services"
-              className="px-8 py-3.5 font-body font-semibold text-sm tracking-wider uppercase rounded-full hover:opacity-80 transition-opacity flex items-center gap-2"
-              style={{ color: "hsl(0 0% 100%)" }}
-            >
-              View Services <ArrowDown className="w-4 h-4" />
-            </a> */}
           </motion.div>
         </div>
       </div>
     </section>
-  );
-};
+    {SHOW_NAIL_MARQUEE && (
+      <div className="nail-marquee" aria-label="Nail art, made personal">
+        <div className="nail-marquee-track" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, i) => (
+            <span key={i}>Nail art, made personal</span>
+          ))}
+        </div>
+      </div>
+    )}
+  </>
+);
 
 export default HeroSection;
