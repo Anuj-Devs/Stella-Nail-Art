@@ -55,7 +55,7 @@ const ContactSection = () => {
               </div>
               <div>
                 <h3 className="font-display font-bold text-foreground mb-1">Phone</h3>
-                <a href="tel:08849151381" className="text-sm font-body text-gold hover:underline">88491 51381</a>
+                <a href="tel:08849151381" className="text-sm font-body text-gold hover:underline">+91 88491 51381</a>
               </div>
               {/*  */}
             </div>

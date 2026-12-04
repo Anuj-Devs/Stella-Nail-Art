@@ -1,5 +1,6 @@
-import { Star, MapPin, Phone, Instagram, Facebook } from "lucide-react";
+import { Star, MapPin, Phone, Instagram, Facebook, Mail, Globe } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { Link, useLocation } from "react-router-dom";
 const quickLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
@@ -10,7 +11,18 @@ const quickLinks = [
   { label: "Contact", href: "#contact" },
 ];
 
+const legalLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy.html" },
+  { label: "Copyright", href: "/copyright.html" },
+];
+
+const DEVELOPER_EMAIL = "info@arthitservices.com";
+const DEVELOPER_WEBSITE = "arthitservices.com";
+
 const Footer = () => {
+  const isHomePage = useLocation().pathname === "/";
+  const sectionHref = (hash: string) => (isHomePage ? hash : `/${hash}`);
+
   return (
     <footer className="bg-[#090909] text-slate-100 py-14 border-t border-gold/20">
       <div className="container mx-auto px-4">
@@ -36,7 +48,7 @@ const Footer = () => {
                   <Star key={i} className="w-3.5 h-3.5 fill-gold text-gold" />
                 ))}
               </div>
-              <span className="text-xs font-body text-gold">5.0 (40+ Reviews)</span>
+              <span className="text-xs font-body text-gold">5.0 (110+ Reviews)</span>
             </div>
             <div className="flex gap-3">
               <a href="https://wa.me/918849151381?text=Hello Stella Nail Studio, I want to book a nail service appointment." target="_blank" aria-label="WhatsApp" className="w-9 h-9 rounded-full border border-gold/30 flex items-center justify-center text-gold hover:bg-gold hover:text-accent-foreground transition-all">
@@ -57,7 +69,7 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-sm font-body text-slate-300 hover:text-gold transition-colors">
+                  <a href={sectionHref(link.href)} className="text-sm font-body text-slate-300 hover:text-gold transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -77,16 +89,60 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-gold flex-shrink-0" />
-                <a href="tel:08849151381" className="text-sm font-body text-gold hover:underline">88491 51381</a>
+                <a href="tel:08849151381" className="text-sm font-body text-gold hover:underline">+91 88491 51381</a>
               </div>
+              {/* <div className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-gold flex-shrink-0" />
+                <a href={`mailto:${DEVELOPER_EMAIL}`} className="text-sm font-body text-gold hover:underline break-all">
+                  {DEVELOPER_EMAIL}
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Globe className="w-4 h-4 text-gold flex-shrink-0" />
+                <a
+                  href={`https://${DEVELOPER_WEBSITE}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-body text-gold hover:underline"
+                >
+                  {DEVELOPER_WEBSITE}
+                </a>
+              </div> */}
             </div>
           </div>
         </div>
 
-        <div className="border-t border-gold/25 pt-6 text-center">
-          <p className="text-xs font-body text-slate-300">
-            © {new Date().getFullYear()} Stella Nail Studio. All rights reserved. | Best Nail Salon in Rajkot
+        {/* Bottom bar */}
+        <div className="border-t border-gold/25 pt-6">
+          {/* Center: copyright + legal links in the same line */}
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center">
+            <p className="text-xs font-body text-slate-300">
+              © {new Date().getFullYear()} Stella Nail Studio. All rights reserved. | Best Nail Salon in Rajkot
+            </p>
+            <div className="flex items-center gap-3">
+              {legalLinks.map((link) => (
+                <Link key={link.href} to={link.href} className="text-xs font-body text-slate-300 hover:text-gold transition-colors underline-offset-2 hover:underline">
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Very last line: developer credit */}
+          <p className="mt-5 text-[11px] sm:text-xs font-body text-slate-400 text-center">
+            Website Designed &amp; Developed by{" "}
+            <a
+              href={`https://${DEVELOPER_WEBSITE}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-gold hover:underline"
+            >
+              ARTH IT Services
+            </a>
           </p>
+
+          {/* Mobile spacer: keeps last content clear of the floating WhatsApp button */}
+          <div className="h-14 md:hidden" aria-hidden="true" />
         </div>
       </div>
     </footer>
