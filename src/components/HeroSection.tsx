@@ -24,7 +24,7 @@ const HeroSection = () => {
                 <Star key={i} className="w-4 h-4 fill-gold text-gold" />
               ))}
             </div>
-            <span className="text-sm font-body text-gold-light tracking-wide">5.0 (40+ Reviews)</span>
+            <span className="text-sm font-body text-gold-light tracking-wide">5.0 (110+ Reviews)</span>
           </motion.div>
 
           <motion.h1
